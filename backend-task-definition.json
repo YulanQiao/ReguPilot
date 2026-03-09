@@ -1,0 +1,37 @@
+{
+    "family": "regupilot-backend-task",
+    "networkMode": "awsvpc",
+    "requiresCompatibilities": ["FARGATE"],
+    "cpu": "256",
+    "memory": "512",
+    "executionRoleArn": "ecsTaskExecutionRole",
+    "containerDefinitions": [
+        {
+            "name": "backend",
+            "image": "569187741958.dkr.ecr.us-east-2.amazonaws.com/regupilot-backend:latest",
+            "portMappings": [
+                {
+                    "containerPort": 5001,
+                    "protocol": "tcp"
+                }
+            ],
+            "environment": [
+                {"name": "AWS_REGION", "value": "us-east-2"},
+                {"name": "ENVIRONMENT", "value": "production"}
+            ],
+            "secrets": [
+                {"name": "AWS_ACCESS_KEY_ID", "valueFrom": "arn:aws:secretsmanager:us-east-2:569187741958:secret:regupilot/aws-credentials:access_key_id::"},
+                {"name": "AWS_SECRET_ACCESS_KEY", "valueFrom": "arn:aws:secretsmanager:us-east-2:569187741958:secret:regupilot/aws-credentials:secret_access_key::"},
+                {"name": "KNOWLEDGE_BASE_ID", "valueFrom": "arn:aws:secretsmanager:us-east-2:569187741958:secret:regupilot/knowledge-base-id::"}
+            ],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/regupilot-backend",
+                    "awslogs-region": "us-east-2",
+                    "awslogs-stream-prefix": "ecs"
+                }
+            }
+        }
+    ]
+}

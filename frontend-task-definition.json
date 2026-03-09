@@ -1,0 +1,32 @@
+{
+    "family": "regupilot-frontend-task",
+    "networkMode": "awsvpc",
+    "requiresCompatibilities": ["FARGATE"],
+    "cpu": "256",
+    "memory": "512",
+    "executionRoleArn": "ecsTaskExecutionRole",
+    "containerDefinitions": [
+        {
+            "name": "frontend",
+            "image": "569187741958.dkr.ecr.us-east-2.amazonaws.com/regupilot-frontend:latest",
+            "portMappings": [
+                {
+                    "containerPort": 3000,
+                    "protocol": "tcp"
+                }
+            ],
+            "environment": [
+                {"name": "NEXT_PUBLIC_API_BASE_URL", "value": "https://api.regupilot.com"},
+                {"name": "NEXT_PUBLIC_ENVIRONMENT", "value": "production"}
+            ],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/regupilot-frontend",
+                    "awslogs-region": "us-east-2",
+                    "awslogs-stream-prefix": "ecs"
+                }
+            }
+        }
+    ]
+}
